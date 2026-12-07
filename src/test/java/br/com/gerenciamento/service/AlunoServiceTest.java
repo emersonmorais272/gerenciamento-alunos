@@ -21,6 +21,18 @@ public class AlunoServiceTest {
     @Autowired
     private ServiceAluno serviceAluno;
 
+    public Aluno CriarAluno(Long id, String nome, Curso curso,Turno turno, Status status, String matricula){
+        Aluno aluno = new Aluno();
+        aluno.setNome(nome);
+        aluno.setCurso(curso);
+        aluno.setTurno(turno);
+        aluno.setStatus(status);
+        aluno.setMatricula(matricula);
+        aluno.setId(id);
+
+        return aluno;
+    }
+
     @Test
     public void getById() {
         Aluno aluno = new Aluno();
@@ -38,16 +50,9 @@ public class AlunoServiceTest {
 
     @Test(expected = NoSuchElementException.class)
     public void testDeleteById(){
-        Aluno aluno = new Aluno();
-        aluno.setId(1L);
-        aluno.setNome("Vinicius");
-        aluno.setTurno(Turno.NOTURNO);
-        aluno.setCurso(Curso.ADMINISTRACAO);
-        aluno.setStatus(Status.ATIVO);
-        aluno.setMatricula("123456");
-        this.serviceAluno.save(aluno);
+        this.serviceAluno.save(CriarAluno(1L,"Vinicius",Curso.ENFERMAGEM ,Turno.NOTURNO, Status.ATIVO, "123456"));
 
-        this.serviceAluno.deleteById(aluno.getId());
+        this.serviceAluno.deleteById(1L);
         Aluno alunoRetorno = this.serviceAluno.getById(1L);
         Assert.assertNull(alunoRetorno);
     }
@@ -55,50 +60,20 @@ public class AlunoServiceTest {
     @Test
     public void testFindAll(){
         List<Aluno> alunos;
-
-        Aluno aluno = new Aluno();
-        aluno.setId(1L);
-        aluno.setNome("Vinicius");
-        aluno.setTurno(Turno.NOTURNO);
-        aluno.setCurso(Curso.ADMINISTRACAO);
-        aluno.setStatus(Status.ATIVO);
-        aluno.setMatricula("123456");
-        this.serviceAluno.save(aluno);
-
-        Aluno alunoSegundo = new Aluno();
-        alunoSegundo.setId(1L);
-        alunoSegundo.setNome("Dalinar");
-        alunoSegundo.setTurno(Turno.NOTURNO);
-        alunoSegundo.setCurso(Curso.ADMINISTRACAO);
-        alunoSegundo.setStatus(Status.INATIVO);
-        alunoSegundo.setMatricula("335679");
-        this.serviceAluno.save(alunoSegundo);
+        this.serviceAluno.save(CriarAluno(1L,"Vinicius",Curso.ENFERMAGEM ,Turno.NOTURNO, Status.ATIVO, "123456"));
+        this.serviceAluno.save(CriarAluno(1L,"Dalinar",Curso.ADMINISTRACAO ,Turno.NOTURNO, Status.ATIVO, "123456"));
 
         alunos = serviceAluno.findAll();
         Assert.assertNotNull(alunos);
+        Assert.assertEquals(2,alunos.size());
     }
 
     @Test
     public void testFindByStatusInativo(){
         List<Aluno> alunos;
 
-        Aluno aluno = new Aluno();
-        aluno.setId(1L);
-        aluno.setNome("Vinicius");
-        aluno.setTurno(Turno.NOTURNO);
-        aluno.setCurso(Curso.ADMINISTRACAO);
-        aluno.setStatus(Status.ATIVO);
-        aluno.setMatricula("123456");
-        this.serviceAluno.save(aluno);
-
-        Aluno alunoSegundo = new Aluno();
-        alunoSegundo.setId(1L);
-        alunoSegundo.setNome("Dalinar");
-        alunoSegundo.setTurno(Turno.NOTURNO);
-        alunoSegundo.setCurso(Curso.ADMINISTRACAO);
-        alunoSegundo.setStatus(Status.INATIVO);
-        alunoSegundo.setMatricula("335679");
-        this.serviceAluno.save(alunoSegundo);
+        this.serviceAluno.save(CriarAluno(1L,"Vinicius",Curso.ENFERMAGEM ,Turno.NOTURNO, Status.ATIVO, "123456"));
+        this.serviceAluno.save(CriarAluno(1L,"Dalinar",Curso.ADMINISTRACAO ,Turno.NOTURNO, Status.INATIVO, "123456"));
 
         alunos = serviceAluno.findByStatusInativo();
         Assert.assertEquals(1, alunos.size());
@@ -107,32 +82,10 @@ public class AlunoServiceTest {
     @Test
     public void testFindByNomeContainingIgnoreCase(){
         List<Aluno> alunos;
-        Aluno aluno = new Aluno();
-        aluno.setId(1L);
-        aluno.setNome("ADOLIN KOLIN");
-        aluno.setTurno(Turno.NOTURNO);
-        aluno.setCurso(Curso.DIREITO);
-        aluno.setStatus(Status.ATIVO);
-        aluno.setMatricula("123456");
-        this.serviceAluno.save(aluno);
 
-        Aluno alunoSegundo = new Aluno();
-        alunoSegundo.setId(2L);
-        alunoSegundo.setNome("Dalinar Kolin");
-        alunoSegundo.setTurno(Turno.NOTURNO);
-        alunoSegundo.setCurso(Curso.ADMINISTRACAO);
-        alunoSegundo.setStatus(Status.INATIVO);
-        alunoSegundo.setMatricula("335679");
-        this.serviceAluno.save(alunoSegundo);
-
-        Aluno alunoTerceiro = new Aluno();
-        alunoTerceiro.setId(3L);
-        alunoTerceiro.setNome("Kaladin Stormblessed");
-        alunoTerceiro.setTurno(Turno.NOTURNO);
-        alunoTerceiro.setCurso(Curso.ENFERMAGEM);
-        alunoTerceiro.setStatus(Status.ATIVO);
-        alunoTerceiro.setMatricula("335679");
-        this.serviceAluno.save(alunoTerceiro);
+        this.serviceAluno.save(CriarAluno(1L,"ADOLIN KOLIN",Curso.DIREITO ,Turno.NOTURNO, Status.ATIVO, "123456"));
+        this.serviceAluno.save(CriarAluno(2L,"Dalinar Kolin",Curso.ADMINISTRACAO ,Turno.NOTURNO, Status.INATIVO, "335679"));
+        this.serviceAluno.save(CriarAluno(3L,"Kaladin Stormblessed",Curso.ENFERMAGEM ,Turno.NOTURNO, Status.ATIVO, "588920"));
 
         alunos = serviceAluno.findByNomeContainingIgnoreCase("kolin");
         Assert.assertEquals(2, alunos.size());

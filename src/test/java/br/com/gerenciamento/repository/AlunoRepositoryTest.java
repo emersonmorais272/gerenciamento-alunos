@@ -21,16 +21,21 @@ public class AlunoRepositoryTest {
     @Autowired
     AlunoRepository alunoRepository;
 
+    public Aluno CriarAluno(Long id, String nome, Curso curso,Turno turno, Status status, String matricula){
+        Aluno aluno = new Aluno();
+        aluno.setNome(nome);
+        aluno.setCurso(curso);
+        aluno.setTurno(turno);
+        aluno.setStatus(status);
+        aluno.setMatricula(matricula);
+        aluno.setId(id);
+
+        return aluno;
+    }
+
     @Test(expected = ConstraintViolationException.class)
     public void testSaveNomeInvalido() {
-        Aluno aluno = new Aluno();
-        aluno.setId(1L);
-        aluno.setNome("Sly");
-        aluno.setTurno(Turno.MATUTINO);
-        aluno.setCurso(Curso.BIOMEDICINA);
-        aluno.setStatus(Status.ATIVO);
-        aluno.setMatricula("12343346");
-        this.alunoRepository.save(aluno);
+        this.alunoRepository.save(CriarAluno(1L,"Sly",Curso.BIOMEDICINA ,Turno.MATUTINO, Status.ATIVO, "123456"));
     }
 
     @Test
@@ -44,23 +49,8 @@ public class AlunoRepositoryTest {
     @Test
     public void testFindByIdAtivo(){
         List<Aluno> alunos;
-        Aluno aluno = new Aluno();
-        aluno.setId(1L);
-        aluno.setNome("ADOLIN KOLIN");
-        aluno.setTurno(Turno.NOTURNO);
-        aluno.setCurso(Curso.DIREITO);
-        aluno.setStatus(Status.ATIVO);
-        aluno.setMatricula("123456");
-        this.alunoRepository.save(aluno);
-
-        Aluno alunoSegundo = new Aluno();
-        alunoSegundo.setId(2L);
-        alunoSegundo.setNome("Dalinar Kolin");
-        alunoSegundo.setTurno(Turno.NOTURNO);
-        alunoSegundo.setCurso(Curso.ADMINISTRACAO);
-        alunoSegundo.setStatus(Status.INATIVO);
-        alunoSegundo.setMatricula("335679");
-        this.alunoRepository.save(alunoSegundo);
+        this.alunoRepository.save(CriarAluno(1L,"ADOLIN KOLIN",Curso.DIREITO ,Turno.NOTURNO, Status.ATIVO, "123456"));
+        this.alunoRepository.save(CriarAluno(2L,"Dalinar Kolin",Curso.ADMINISTRACAO ,Turno.NOTURNO, Status.INATIVO, "335679"));
 
         alunos = this.alunoRepository.findByStatusAtivo();
         Assert.assertEquals("ADOLIN KOLIN", alunos.get(0).getNome());
@@ -70,14 +60,7 @@ public class AlunoRepositoryTest {
     @Test
     public void testFindByIdAtivoFalha(){
         List<Aluno> alunos;
-        Aluno aluno = new Aluno();
-        aluno.setId(1L);
-        aluno.setNome("ADOLIN KOLIN");
-        aluno.setTurno(Turno.NOTURNO);
-        aluno.setCurso(Curso.DIREITO);
-        aluno.setStatus(Status.INATIVO);
-        aluno.setMatricula("123456");
-        this.alunoRepository.save(aluno);
+        this.alunoRepository.save(CriarAluno(1L,"ADOLIN KOLIN",Curso.DIREITO ,Turno.NOTURNO, Status.INATIVO, "123456"));
 
         alunos = this.alunoRepository.findByStatusAtivo();
         Assert.assertEquals(0, alunos.size());
